@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "tallyz",
+  "kind": "effect",
+  "style": "glitch-performance",
+  "family": "Loop",
+  "tags": ["sampler", "looper", "delay", "reverse", "pitch-shifter", "slicer", "tempo-sync", "pedal-style"],
+  "clap": [
+    "audio-effect",
+    "delay",
+    "glitch",
+    "stereo"
+  ],
+  "vst3": "Fx|Delay"
+}

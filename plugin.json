@@ -1,0 +1,28 @@
+{
+  "name": "Tallyz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Tlyz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "TALLYZ",
+  "knobs": [
+    { "parameter": 2, "label": "Speed" },
+    { "parameter": 3, "label": "Time" },
+    { "parameter": 1, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 4, "label": "Fbk" },
+    { "parameter": 5, "label": "Mode" },
+    { "parameter": 6, "label": "Quant" }
+  ],
+  "file32": "VST/tallyz-arm32.so",
+  "file64": "VST/tallyz-arm64.so",
+  "description": "A live sampler and looper: it records the recent past and plays it back at other speeds, backwards, in random slices or with three heads, in the style of the Count to 5 pedal. A delay at heart: speed and direction, quantized to musical intervals, with feedback, a jump trigger, slicer and looper modes, and a circuit-bent page.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}
