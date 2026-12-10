@@ -100,9 +100,9 @@ dips for about 12 ms (a gate, not a click). The PEDAL face follows a photo of th
 
 ## Status
 
-0.1.3 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; not installed on an MPC, not seen there yet.
+0.1.3 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
 
-0.1.2 is on the MPC Key 61 (installed 2026-12-08, app restarted), not seen or heard there yet. 0.1.1: accuracy pass against the manual (DIR one octave each way, symmetric fifths, trigger re-arm, Mode 2 records on the side, LEN B capped by a Transcend loop) and the new pedal-face skin. 0.1.2: skin only (new enamel, hardware and notebook page); built and tested offline 2026-12-08, then installed on the Key 61. Tests: DSP tests, validator 0 errors / 0 warnings, native + arm32 + arm64, host_sim PASS, desktop snapshot.
+0.1.2 was installed on the MPC Key 61 2026-12-08 (app restarted). 0.1.1: accuracy pass against the manual (DIR one octave each way, symmetric fifths, trigger re-arm, Mode 2 records on the side, LEN B capped by a Transcend loop) and the new pedal-face skin. 0.1.2: skin only (new enamel, hardware and notebook page); built and tested offline 2026-12-08, then installed on the Key 61. Tests: DSP tests, validator 0 errors / 0 warnings, native + arm32 + arm64, host_sim PASS, desktop snapshot.
 
 ## Contact
 
