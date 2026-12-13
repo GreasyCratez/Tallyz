@@ -6,7 +6,7 @@
 // programs in src/tally_map.h (all shared with the tests). This file feeds the engine, follows the MPC tempo, and
 // formats the values for the screen.
 //
-// Threads (the MoodRing 0.1.3 way): Tallyz never calls the host, never writes its own parameters and starts no
+// Threads (the MoodRing 0.1.3 way): Tallyz never calls the host (the one exception: after a preset pick, see gc_preset_report.h), never writes its own parameters and starts no
 // threads. Footswitches are plain latching parameters; TAP acts on any change of its parameter. prepare() / reset()
 // can arrive on the UI thread while process() runs (host contract), so they only raise a flag and the engine is
 // reset at the start of the next block, on the audio thread. The engine's 6 MB of buffers are allocated once, in the
@@ -15,6 +15,7 @@
 // MIDI: the MPC gives effects no MIDI and the pedal has no CC chart, so there is no MIDI code.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "tally_engine.h"
 #include "tally_map.h"
 #include "tally_params.h"
@@ -188,7 +189,7 @@ private:
         i.name = "Tallyz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('T', 'l', 'y', 'z');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1040;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -217,4 +218,4 @@ private:
     std::atomic<bool> resetPending_{ true };
 };
 
-MPC_PLUGIN_ENTRY(Tallyz)
+GC_PLUGIN_ENTRY(Tallyz)

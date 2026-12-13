@@ -120,6 +120,7 @@ for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.1.4** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.3** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the
   footswitch's state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.
 * **0.1.2** (2026-12-09): First release: pedal face, Delay / Slicer / Looper modes, six quantize settings, MPC tempo sync, BENT page.
