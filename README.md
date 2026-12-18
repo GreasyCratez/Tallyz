@@ -64,16 +64,18 @@ to play), Mode 3's three heads are then Speed, Time and Fbk (SHIFT knob 1), and 
 
 ## Look
 
-The PEDAL page draws the real pedal's face as a product shot: an upright gloss mint enamel box with jack nuts on its top edge,
-four fluted knobs in one column (MIX amber, DIR 1 blue, LEN B / LEN S / DIR 2 yellow, FBK / RAND / DIR 3 charcoal, thin white
-pointers), fat rounded black lettering beside them, three chrome mini toggles M (mode), Q (scale) and E (heads), a ringed lamp
-(engage) and two round chrome footswitches on grey washers (left TAP, right ENGAGE). Every solid part is lit by one top-left
-light with a contact shadow on the paint. Ours: the tally mark and GREASYCRATEZ stamped where a maker's mark would sit, a slim
-strip in the same enamel stamped OURS (LEVEL, CAPTURE, SYNC, TRANSCEND), and a pocket notebook page in mint and ink that explains
-the controls (the mode and the scale are ticked on it with a highlighter). HIDDEN uses the same enamel and knobs with its own
-notebook page; BENT is unchanged. Q-Link frames are vertical columns: A the four knobs with their labels, B the toggles, lamp,
-REC and ENGAGE, C the strip. Not matched: the real left footswitch sits under the knob column; here both are in column B so
-the frames do not overlap.
+0.2.0: the pedal as a 3D object on a warm oak tabletop (house 3D route: Howlz / Junkz / Chirpz). The PEDAL page shows an upright gloss
+mint enamel box with four real fluted knobs in one column (MIX amber, DIR 1 blue, LEN B / LEN S / DIR 2 yellow, FBK / RAND / DIR 3
+charcoal, a white pointer line that turns with the value), fat rounded black lettering beside them, three chrome mini toggles M
+(mode), Q (scale) and E (heads), a ringed engage lamp, a REC lamp key and two chrome footswitches on white washers (left TAP, right
+ENGAGE), with the tally mark and the Greasy.wtf mark where a maker's mark would sit. Beside it lies the deck, a slim slab in the
+same enamel stamped OURS (LEVEL, CAPTURE, SYNC, TRANSCEND), and a pocket notebook page in mint and ink that explains the controls (the
+mode and the scale are ticked on it with a highlighter). Everything is lit by one soft window light and casts a shadow on the boards.
+HIDDEN is the same enamel and knobs on a wide panel, with its own notebook page; BENT is unchanged. Q-Link frames are vertical
+columns: A the four knobs with their labels, B the toggles, lamps, REC and ENGAGE, C the deck. Not matched: the real left footswitch
+sits under the knob column; here both are in column B so the frames do not overlap. The plates are baked once with Blender
+(`tools/render_pedal.py`, `tools/make_wood.py`, `tools/face_paint.py`; results checked in under `tools/chassis/`), so the normal build
+needs only Python, Pillow and numpy.
 
 ## CPU and memory
 
@@ -100,6 +102,8 @@ dips for about 12 ms (a gate, not a click). The PEDAL face follows a photo of th
 
 ## Status
 
+0.2.0 (2026-12-14): skin only: the 3D pedal on a wooden table (see Look). Sound, parameters, Q-Links and Knob FX mapping unchanged. Built and checked offline 2026-12-14; not yet seen or tried on an MPC.
+
 0.1.3 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
 
 0.1.2 was installed on the MPC Key 61 2026-12-08 (app restarted). 0.1.1: accuracy pass against the manual (DIR one octave each way, symmetric fifths, trigger re-arm, Mode 2 records on the side, LEN B capped by a Transcend loop) and the new pedal-face skin. 0.1.2: skin only (new enamel, hardware and notebook page); built and tested offline 2026-12-08, then installed on the Key 61. Tests: DSP tests, validator 0 errors / 0 warnings, native + arm32 + arm64, host_sim PASS, desktop snapshot.
@@ -120,6 +124,8 @@ for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.2.0** (2026-12-14): a new 3D skin: the pedal rendered as a real object on an oak tabletop, real knobs, toggles, lamps and
+  footswitches, the deck and the notebook lying beside it. Skin only: sound, parameters and Q-Links unchanged.
 * **0.1.4** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.3** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the
   footswitch's state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.

@@ -138,3 +138,17 @@ under each knob are ours (the MPC needs them). Hidden page: same enamel and hard
 Still different from the photo: the box is wider than the real one; the real lens is a dull grey when off (ours shows the lit
 state in the preview); the real enamel has a softer, larger studio reflection; the real lettering is slightly lighter and
 unevenly tracked.
+
+## Reskin 2026-12-14: the 3D pedal on a table (0.2.0)
+
+Skin only; no parameter, Q-Link or Knob FX mapping changed (`skins/Q-Links.json` is byte-identical to 0.1.4). Route of
+Howlz / Junkz (handbook `references/pedal-3d-process.md`) with a tabletop instead of a dark floor: `tools/make_wood.py` paints
+planked oak (flat-sawn figure, pores, seams, a hue per board), `tools/face_paint.py` the lettering of each panel, and
+`tools/render_pedal.py` (Blender, `-- --page pedal|hidden`) path-traces `chassis/plate_<page>.png` (1280 x 628) plus
+`anchors_<page>.json` and the mini-toggle patches. `tools/face_geom.py` is the single file of positions; `make_skin.py` fits a
+homography from each panel's top corners to place printed labels, value windows and slide switches, draws the pointer lines
+on the rendered caps from projected knob axes, and lays the notebook pages on the table. The PEDAL page has the pedal and the
+deck (a low slab in the pedal's own enamel); HIDDEN is a wide panel. BENT is unchanged.
+Traps met: tall knobs hide the value window of the knob above (knob height 0.36 in, window 47 fu below the cap); a big soft
+light above the camera's mirror line washes out gloss enamel (key light kept low and to the left); the baked toggle patches must
+get the same vignette as the plate or they show as light rectangles.
