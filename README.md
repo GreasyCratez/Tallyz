@@ -1,5 +1,7 @@
 # Tallyz
 
+![Tallyz](docs/screenshots/tallyz.png)
+
 A live sampler and looper effect for Akai MPC standalones, by GreasyCratez. It listens to you, keeps the recent past in an
 8-second buffer and plays it back at other speeds: forward, backward, an octave up, a fifth down, in random slices or with
 three heads at once. At heart it is a delay whose read head you can drive.
