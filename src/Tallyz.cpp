@@ -189,7 +189,7 @@ private:
         i.name = "Tallyz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('T', 'l', 'y', 'z');   // == "uid" in plugin.json
-        i.version = 1040;
+        i.version = 2010;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;

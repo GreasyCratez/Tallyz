@@ -30,6 +30,8 @@
 
 #pragma once
 
+#include "gc_memory.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -209,6 +211,7 @@ public:
 
     void process(const float* inL, const float* inR, float* outL, float* outR, int n)
     {
+        for (int k = 0; k < 2; ++k) { buf_[k].tend(); rec_[k].tend(); }
         modeAndLength();
         const Settings& s = s_;
         // --- record key edges ---
@@ -279,8 +282,8 @@ private:
 
     void clearBuffer()
     {
-        std::fill(buf_[0].begin(), buf_[0].end(), 0.0f);
-        std::fill(buf_[1].begin(), buf_[1].end(), 0.0f);
+        buf_[0].clear();
+        buf_[1].clear();
     }
 
     int ringFor(int mode, bool transcend) const
@@ -536,8 +539,10 @@ private:
             const float gain = sg * win * gate * vol;
             if (gain > 0.0f)
             {
-                wl += gain * readCubic(buf_[0].data(), len, rp);
-                wr += gain * readCubic(buf_[1].data(), len, rp);
+                const float* cl = buf_[0].clean();
+                const float* cr = buf_[1].clean();
+                if (cl != nullptr && cr != nullptr) { wl += gain * readCubic(cl, len, rp); wr += gain * readCubic(cr, len, rp); }
+                else { wl += gain * readCubic(buf_[0], len, rp); wr += gain * readCubic(buf_[1], len, rp); }      // just after a preset pick
             }
             // advance
             v.pos += (double)sp;
@@ -563,7 +568,8 @@ private:
         cur_ = o;
     }
 
-    static inline float readCubic(const float* b, int len, double pos)
+    template <class Buffer>      // a plain pointer or a gc::Memory
+    static inline float readCubic(const Buffer& b, int len, double pos)
     {
         int i1 = (int)pos;
         const float f = (float)(pos - (double)i1);
@@ -621,14 +627,14 @@ private:
         if (mode_ != 0 && !s.autoCap)
         {
             if (!recording_) return;
-            std::vector<float>* tb = recSide_ ? rec_ : buf_;
+            gc::Memory<float>* tb = recSide_ ? rec_ : buf_;
             if (layering_)
             {
                 const int lw = recSide_ ? recCap() : len;
                 if (lw < 256) return;
                 const int pos = wr_ % lw;
-                tb[0][(size_t)pos] = softLimit(tb[0][(size_t)pos] + xl);
-                tb[1][(size_t)pos] = softLimit(tb[1][(size_t)pos] + xr);
+                tb[0].put((size_t)pos, softLimit(tb[0][(size_t)pos] + xl));
+                tb[1].put((size_t)pos, softLimit(tb[1][(size_t)pos] + xr));
                 wr_ = pos + 1; if (wr_ >= lw) wr_ = 0;
                 return;
             }
@@ -639,7 +645,7 @@ private:
                 if (!recSide_) { ringLen_ = clampLen(cap); hasLoop_ = true; }
                 return;
             }
-            tb[0][(size_t)wr_] = xl; tb[1][(size_t)wr_] = xr;
+            tb[0].put((size_t)wr_, xl); tb[1].put((size_t)wr_, xr);
             ++wr_; ++recCount_;
             return;
         }
@@ -660,8 +666,8 @@ private:
                     fl = f * yl; fr = f * yr;
                 }
             }
-            buf_[0][(size_t)wr_] = softLimit(xl + fl);
-            buf_[1][(size_t)wr_] = softLimit(xr + fr);
+            buf_[0].put((size_t)wr_, softLimit(xl + fl));
+            buf_[1].put((size_t)wr_, softLimit(xr + fr));
         }
         if (++wr_ >= len) wr_ = 0;
     }
@@ -678,7 +684,7 @@ private:
     Settings s_;
     double fs_ = 48000.0;
     int cap_ = 0, maxLen_ = 0, fade_ = 288, xfade_ = 384;
-    std::vector<float> buf_[2], rec_[2];
+    gc::Memory<float> buf_[2], rec_[2];     // empty without a wipe: a preset pick stays cheap
     int pendingLen_ = 0, loopLen_ = 0;
     int wr_ = 0, ringLen_ = 0, recCount_ = 0, lenKey_ = -1, mode_ = -1, cur_ = 0;
     bool hasLoop_ = false, recording_ = false, layering_ = false, freshRec_ = false, recSide_ = false, pendingSwap_ = false, lastRec_ = false, autoPrev_ = true, transPrev_ = false;

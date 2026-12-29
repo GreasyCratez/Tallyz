@@ -104,6 +104,8 @@ dips for about 12 ms (a gate, not a click). The PEDAL face follows a photo of th
 
 ## Status
 
+0.2.1 (2026-12-28): switching presets quickly is much lighter on the MPC. Sound, parameters and presets unchanged. Tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-28.
+
 0.2.0 (2026-12-14): skin only: the 3D pedal on a wooden table (see Look). Sound, parameters, Q-Links and Knob FX mapping unchanged. Built and checked offline 2026-12-14; not yet seen or tried on an MPC.
 
 0.1.3 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
@@ -126,6 +128,7 @@ for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.2.1** (2026-12-28): switching presets quickly is much lighter on the MPC. A pick no longer clears the long sound memories in one go, and only the knobs that changed are sent to the screen, once you stop on a preset. The sound, the parameters and the presets are the same. Tested on the MPC Key 61 (MPC OS 3.11.0.12).
 * **0.2.0** (2026-12-14): a new 3D skin: the pedal rendered as a real object on an oak tabletop, real knobs, toggles, lamps and
   footswitches, the deck and the notebook lying beside it. Skin only: sound, parameters and Q-Links unchanged.
 * **0.1.4** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
